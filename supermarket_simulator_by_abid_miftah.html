@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Supermarket Simulator - by Abid miftah</title>
+  <title>kasir Simulator - by Abid miftah</title>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -166,7 +166,7 @@
     <div class="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-white/20 animate-pop my-auto">
       <div class="bg-brand-600 text-white p-6 text-center relative">
         <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-3 text-3xl shadow-inner">🛒</div>
-        <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">Supermarket Simulator</h1>
+        <h1 class="text-xl sm:text-2xl font-extrabold leading-tight">kasir Simulator</h1>
         <p class="abid-badge text-yellow-300 text-base sm:text-lg mt-1">by Abid miftah</p>
         <p class="text-blue-100 text-xs mt-2">Aplikasi Kasir Modern & Cepat untuk HP & Laptop</p>
       </div>
@@ -236,7 +236,7 @@
           </button>
         </div>
 
-        <p class="text-center text-xs text-slate-400 mt-4">Supermarket Simulator - <span class="font-bold text-brand-600 dark:text-brand-400">by Abid miftah</span></p>
+        <p class="text-center text-xs text-slate-400 mt-4">kasir Simulator - <span class="font-bold text-brand-600 dark:text-brand-400">by Abid miftah</span></p>
       </div>
     </div>
   </div>
@@ -251,7 +251,7 @@
           <img id="header-logo-img" class="w-full h-full object-cover hidden" alt="Logo Toko">
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">Supermarket Simulator</h1>
+          <h1 class="text-sm sm:text-base font-extrabold leading-tight truncate">kasir Simulator</h1>
           <div class="flex items-center gap-1.5">
             <span id="header-store-name" class="text-[11px] sm:text-xs font-semibold text-blue-200 truncate">TOKO SAYA</span>
           </div>
@@ -331,7 +331,7 @@
 
             <!-- 5-Second Cooldown Status Bar -->
             <div id="scan-status-box" class="mt-2.5 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-xs sm:text-sm text-center transition-all">
-              ✅ SIAP SCAN - Jeda 5 detik untuk barcode yang sama
+              ✅ SIAP SCAN - Jeda 2 detik untuk barcode yang sama
             </div>
 
             <!-- Manual Barcode Input -->
@@ -482,7 +482,7 @@
             <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
               <div>
                 <h2 class="text-lg font-extrabold text-brand-700 dark:text-brand-400">⚙️ Setting Toko</h2>
-                <p class="text-xs text-slate-500">Supermarket Simulator - <span class="abid-badge text-brand-600 dark:text-yellow-300">by Abid miftah</span></p>
+                <p class="text-xs text-slate-500">kasir Simulator - <span class="abid-badge text-brand-600 dark:text-yellow-300">by Abid miftah</span></p>
               </div>
             </div>
 
@@ -732,7 +732,7 @@
       <div class="text-7xl mb-4">🎉</div>
       <h2 class="text-3xl font-black mb-2">Transaksi Berhasil!</h2>
       <p class="text-lg font-semibold text-emerald-100">Terima Kasih Sudah Belanja</p>
-      <p class="abid-badge text-yellow-300 text-sm mt-4">Supermarket Simulator - by Abid miftah</p>
+      <p class="abid-badge text-yellow-300 text-sm mt-4">kasir Simulator - by Abid miftah</p>
     </div>
   </div>
 
@@ -1185,7 +1185,7 @@
       showToast('Anda telah keluar dari akun.', 'info');
     }
 
-    // ---------- POS SCANNER + 5-SECOND SAME-BARCODE COOLDOWN ----------
+    // ---------- POS SCANNER + 2-SECOND SAME-BARCODE COOLDOWN ----------
     function togglePosScanner() {
       if (isPosCamOn) stopPosScanner();
       else startPosScanner();
@@ -1234,12 +1234,12 @@
         box.textContent = `⏳ Tunggu ${secs} detik... Barcode yang sama belum bisa di-scan lagi`;
       } else {
         box.className = 'mt-2.5 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 font-bold text-xs sm:text-sm text-center transition-all';
-        box.textContent = '✅ SIAP SCAN - Jeda 5 detik untuk barcode yang sama';
+        box.textContent = '✅ SIAP SCAN - Jeda 2 detik untuk barcode yang sama';
       }
     }
 
     function startCooldownTimer(barcode) {
-      cooldownMap[barcode] = Date.now() + 5000;
+      cooldownMap[barcode] = Date.now() + 2000;
       activeCooldownBarcode = barcode;
       setCooldownStatusUI(true, 5);
 
@@ -1584,7 +1584,7 @@
           <div style="text-align:center;">
             ${logoHtml}
             <div style="font-size:1.2em;font-weight:900;">${storeName}</div>
-            <div style="font-size:0.85em;font-weight:bold;">Supermarket Simulator - by Abid miftah</div>
+            <div style="font-size:0.85em;font-weight:bold;">kasir Simulator - by Abid miftah</div>
             <div>${settings.storeAddr || ''}</div>
             <div>HP: ${settings.storePhone || ''}</div>
           </div>
@@ -1610,7 +1610,7 @@
           <div class="receipt-divider"></div>
           <div style="text-align:center;margin-top:4px;">
             <div>${settings.storeFooter || 'Terima Kasih!'}</div>
-            <div style="font-weight:900;margin-top:3px;">by Abid miftah</div>
+            <div style="font-weight:900;margin-top:3px;"></div>
           </div>
         </div>`;
     }
