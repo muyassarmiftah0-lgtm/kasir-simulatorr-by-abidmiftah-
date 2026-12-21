@@ -2102,5 +2102,13 @@
       reader.readAsText(file);
     }
   </script>
+  <script>
+try{
+  var p = JSON.parse(localStorage.getItem('pengaturanToko') || localStorage.getItem('pengaturan') || '{}');
+  var nama = p.storeName || 'TOKO SAYA';
+  var h = document.getElementById('nama-toko-header');
+  if(h){ h.textContent = nama; }
+}catch(e){}
+  </script>
 </body>
 </html>
