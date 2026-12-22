@@ -318,6 +318,8 @@
               </button>
             </div>
 
+            <button onclick="gantiKamera()" style="background:#ff9800;color:white;padding:8px;border:none;border-radius:8px;width:100%;margin-top:6px;font-weight:bold;">🔄 Ganti Kamera Depan / Belakang</button>
+
             <!-- Camera Container -->
             <div class="relative w-full h-48 sm:h-56 bg-slate-900 rounded-xl overflow-hidden flex items-center justify-center">
               <div id="pos-reader" class="w-full h-full"></div>
@@ -2103,12 +2105,22 @@
     }
   </script>
   <script>
-try{
-  var p = JSON.parse(localStorage.getItem('pengaturanToko') || localStorage.getItem('pengaturan') || '{}');
-  var nama = p.storeName || 'TOKO SAYA';
-  var h = document.getElementById('nama-toko-header');
-  if(h){ h.textContent = nama; }
-}catch(e){}
-  </script>
+// Pilihan kamera: false = belakang, true = depan
+let kameraDepan = false;
+function gantiKamera(){
+  kameraDepan = !kameraDepan;
+  try{
+    if(typeof togglePosScanner === 'function'){
+      let btn = document.getElementById('btn-toggle-pos-cam');
+      if(btn && btn.textContent.includes('Matikan')) togglePosScanner();
+      setTimeout(function(){ 
+        window.pilihanKamera = kameraDepan ? "user" : "environment";
+        togglePosScanner(); 
+      }, 300);
+    }
+  }catch(e){}
+  alert('Pindah ke kamera: ' + (kameraDepan ? 'DEPAN' : 'BELAKANG'));
+}
+</script
 </body>
 </html>
