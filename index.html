@@ -1204,7 +1204,7 @@
 
       posQr = new Html5Qrcode('pos-reader');
       posQr.start(
-        { facingMode: 'environment' },
+        { facingMode: window.pilihanKamera ||'environment' },
         { fps: 12, qrbox: { width: 240, height: 140 } },
         (decodedText) => onPosBarcodeScanned(decodedText),
         () => {}
