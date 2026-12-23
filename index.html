@@ -957,15 +957,15 @@
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(1400, audioCtx.currentTime);
+        osc.frequency.setValueAtTime(2000, audioCtx.currentTime);
         gain.gain.setValueAtTime(1, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + 0.25);
+        osc.stop(audioCtx.currentTime + 0.4);
       } catch (e) {}
-      try { if (navigator.vibrate) navigator.vibrate(100); } catch (e) {}
+      try { if (navigator.vibrate) navigator.vibrate(100, 50, 100); } catch (e) {}
     }
 
     // ---------- HELPERS ----------
